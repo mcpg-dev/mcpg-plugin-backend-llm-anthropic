@@ -81,7 +81,7 @@ fn synthetic_system_identity() -> PluginIdentity {
     PluginIdentity {
         kind: "system".into(),
         trust_level: "verified".into(),
-        subject_id: Some("dev.mcpg.backend.anthropic.chat".into()),
+        subject_id: Some("dev.mcpg.backend.llm.anthropic".into()),
         auth_provider: None,
         issuer: None,
         roles: vec![],

@@ -65,8 +65,11 @@ impl AnthropicChatPlugin {
     pub fn new() -> Self {
         Self {
             manifest: firstparty_manifest! {
-                id: "dev.mcpg.backend.anthropic.chat",
-                name: "Anthropic Messages API",
+                // The only entity, so it has the id and the name of the
+                // plugin: the host compares them with `plugin.yaml` when it
+                // loads the package.
+                id: "dev.mcpg.backend.llm.anthropic",
+                name: "Anthropic Messages API Backend",
                 class: Backend,
             },
             engines: Arc::new(RwLock::new(BTreeMap::new())),
@@ -452,7 +455,7 @@ mod tests {
     fn plugin_kind_and_manifest() {
         let p = AnthropicChatPlugin::new();
         assert_eq!(p.kind(), "anthropic.chat");
-        assert_eq!(p.manifest().id, "dev.mcpg.backend.anthropic.chat");
+        assert_eq!(p.manifest().id, "dev.mcpg.backend.llm.anthropic");
     }
 
     #[tokio::test]

@@ -12,7 +12,7 @@ Reach for it when Claude should be reachable as a governed, audited tool
 instead of an API key handed out to every client.
 
 ## What it does
-- Registers one backend entity, `dev.mcpg.backend.anthropic.chat`, whose
+- Registers one backend entity, `dev.mcpg.backend.llm.anthropic`, whose
   `BackendPlugin::kind()` is `anthropic.chat`; bindings select it with
   `backend.kind: anthropic_chat`.
 - Renders `prompt.system` and `prompt.user` as MiniJinja templates over
